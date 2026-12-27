@@ -1,0 +1,5 @@
+.cardsGrid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:620px){.cardsGrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.cardsGrid{grid-template-columns:repeat(3,1fr)}}
+.cell{display:flex;min-width:0}
+.cell > *{width:100%}

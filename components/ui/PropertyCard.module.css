@@ -1,0 +1,31 @@
+.pCard{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;height:100%;
+  transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;
+}
+.pCard:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:#d5e2fb}
+.pMedia{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#eef2f9}
+.pImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pCard:hover .pImg{transform:scale(1.06)}
+.pBadges{position:absolute;top:11px;inset-inline-start:11px;display:flex;gap:6px;z-index:2}
+.pChip{position:absolute;bottom:11px;inset-inline-end:11px;background:rgba(11,15,24,.62);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px);z-index:2}
+.pBody{padding:14px 15px 15px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pTitle{display:block;font-size:15.5px;font-weight:900;line-height:1.65;transition:color .2s}
+.pTitle:hover{color:var(--blue-deep)}
+.pLoc{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-soft);margin-top:4px;font-weight:500}
+.pLoc svg{width:13px;height:13px;color:var(--blue)}
+.pMeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:10px;font-weight:600}
+.pMeta li{display:flex;align-items:center;gap:5px}
+.pMeta svg{width:14px;height:14px;color:var(--blue-deep)}
+.pFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:2px;flex-wrap:wrap}
+.pPrice{font-weight:900;color:var(--blue-deep);font-size:14.5px;line-height:1.5}
+.pPrice small{display:block;font-weight:700;font-size:10.5px;color:var(--ink-soft)}
+.pBtn{flex:0 0 auto}
+
+.pCard.isList{flex-direction:row;align-items:stretch}
+.pCard.isList .pMedia{width:38%;flex:0 0 38%;aspect-ratio:auto;min-height:190px}
+.pCard.isList .pBody{justify-content:center}
+@media(max-width:559px){
+  .pCard.isList{flex-direction:column}
+  .pCard.isList .pMedia{width:100%;flex:none;aspect-ratio:4/3;min-height:0}
+}

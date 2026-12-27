@@ -1,0 +1,14 @@
+.agents{position:relative}
+.agentsGrid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.agentsGrid{grid-template-columns:repeat(4,1fr)}}
+.agentCell{display:flex;min-width:0}
+.agentCell > *{width:100%}
+.agentItem{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;text-align:center;height:100%;transition:transform .3s var(--ease),box-shadow .3s}
+.agentItem:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.agentItem img{width:74px;height:74px;border-radius:50%;object-fit:cover;margin-inline:auto;border:3px solid var(--blue-soft);background:#eef2f9}
+.agentItem h3{font-size:14px;font-weight:900;margin-top:10px}
+.agentRole{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.agentLinks{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.agentLinks a{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f4f7fc;color:var(--blue-deep);transition:.2s}
+.agentLinks a:hover{background:var(--blue);color:#fff}
+.agentLinks svg{width:16px;height:16px}

@@ -1,0 +1,8 @@
+.wrap{display:grid;gap:12px;min-width:0}
+.infoStack{display:grid;gap:12px}
+.infoCard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow-xs)}
+.infoIco{width:44px;height:44px;border-radius:13px;background:var(--blue-soft);color:var(--blue-deep);display:grid;place-items:center;flex:0 0 auto}
+.infoIco svg{width:20px;height:20px}
+.infoCard h3{font-size:13px;font-weight:900}
+.infoCard p{font-size:12.5px;color:var(--ink-2);line-height:1.95;font-weight:600}
+.infoCard a:hover{color:var(--blue-deep)}

@@ -1,0 +1,10 @@
+.ctaBand{
+  position:relative;overflow:hidden;border-radius:var(--r-xl);padding:clamp(26px,4.5vw,46px);
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 55%,#1f3f6b 100%);
+  color:#fff;display:flex;flex-direction:column;gap:16px;align-items:flex-start;
+  box-shadow:var(--shadow-lg);
+}
+.ctaBand::before{content:"";position:absolute;inset-inline-start:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(243,141,15,.45),transparent 70%)}
+.ctaBand h2{font-size:clamp(20px,3.2vw,30px);font-weight:900;line-height:1.5;position:relative;z-index:2;max-width:24ch}
+.ctaBand p{font-size:13.5px;color:rgba(255,255,255,.82);max-width:52ch;position:relative;z-index:2}
+.ctaActions{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:2}

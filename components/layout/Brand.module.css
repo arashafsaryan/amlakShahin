@@ -1,0 +1,13 @@
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brandMark{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,var(--blue),var(--blue-deep));
+  box-shadow:0 12px 24px -12px rgba(55,99,162,.95);
+}
+.brandMark svg{width:22px;height:22px}
+.brandText{display:flex;flex-direction:column;line-height:1.2}
+.brandEn{font-size:9.5px;letter-spacing:.14em;font-weight:800;color:var(--blue-deep);direction:ltr;text-align:right}
+.brandFa{font-size:16px;font-weight:900;letter-spacing:-.01em}
+.light .brandFa{color:#fff}
+.light .brandEn{color:#8fb6f2}
+@media(min-width:980px){.brandMark{width:46px;height:46px}}

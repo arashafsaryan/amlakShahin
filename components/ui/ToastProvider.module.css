@@ -1,0 +1,6 @@
+.toast{
+  position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,20px);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-size:13px;font-weight:700;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:300;max-width:90vw;text-align:center;
+}
+.show{opacity:1;transform:translate(50%,0)}

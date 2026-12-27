@@ -1,0 +1,8 @@
+.steps{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}}
+.stepCell{display:flex;min-width:0}
+.stepCell > *{width:100%}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;position:relative;height:100%}
+.stepNum{width:36px;height:36px;border-radius:12px;background:var(--blue-soft);color:var(--blue-deep);display:grid;place-items:center;font-weight:900;font-size:15px;margin-bottom:10px}
+.step h3{font-size:14px;font-weight:900;margin-bottom:4px}
+.step p{font-size:12px;color:var(--ink-soft);line-height:1.9}

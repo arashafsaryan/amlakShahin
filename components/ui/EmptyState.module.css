@@ -1,0 +1,6 @@
+.empty{text-align:center;background:#fff;border:1px dashed #d7e0ee;border-radius:var(--r-lg);padding:clamp(28px,5vw,52px) 20px}
+.emptyIco{width:64px;height:64px;border-radius:20px;background:var(--blue-soft);color:var(--blue-deep);display:grid;place-items:center;margin:0 auto 14px}
+.emptyIco svg{width:30px;height:30px}
+.emptyTitle{font-size:18px;font-weight:900;margin-bottom:6px}
+.empty p{font-size:13.5px;color:var(--ink-soft);max-width:44ch;margin:0 auto 16px}
+.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}

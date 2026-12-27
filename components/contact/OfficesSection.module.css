@@ -1,0 +1,11 @@
+.officeGrid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.officeGrid{grid-template-columns:repeat(2,1fr)}}
+.officeCell{display:flex;min-width:0}
+.officeCell > *{width:100%}
+.office{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;height:100%;box-shadow:var(--shadow-xs)}
+.office h3{font-size:14px;font-weight:900;margin-bottom:4px}
+.office p{font-size:12.5px;color:var(--ink-soft);line-height:1.95}
+.officeMeta{display:grid;gap:7px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.officeMeta li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.9}
+.officeMeta svg{width:15px;height:15px;color:var(--blue-deep);margin-top:5px;flex:0 0 auto}
+.officeMeta a:hover{color:var(--blue-deep)}

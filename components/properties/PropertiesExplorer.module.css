@@ -1,0 +1,31 @@
+.section{padding-top:6px;padding-bottom:clamp(34px,6vw,66px)}
+.resultsBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.resultsCount{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+.resultsCount strong{color:var(--blue-deep);font-weight:900}
+.resultsCount svg{width:15px;height:15px;color:var(--blue)}
+.resultsTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.resultsTools .sortSelect{width:160px;min-width:150px;flex:0 0 auto}
+.viewToggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.viewToggle button{width:36px;height:34px;border-radius:9px;border:none;background:transparent;color:var(--ink-soft);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.viewToggle button:hover{background:#f2f6fd;color:var(--blue-deep)}
+.viewToggle button.active{background:var(--blue);color:#fff}
+.viewToggle button svg{width:17px;height:17px}
+
+.cardsGrid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:620px){.cardsGrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.cardsGrid{grid-template-columns:repeat(3,1fr)}}
+.cardsGrid.isList{grid-template-columns:1fr}
+.cardWrap{display:flex;min-width:0}
+.cardWrap > *{width:100%}
+
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:26px;flex-wrap:wrap}
+.pageBtn{
+  min-width:40px;height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink-2);font-weight:800;font-size:13px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:.2s;
+}
+.pageBtn:hover:not([disabled]){border-color:var(--blue);color:var(--blue-deep);background:#f7faff}
+.pageBtn.current{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 20px -12px rgba(60,131,233,.9)}
+.pageBtn[disabled]{opacity:.4;cursor:not-allowed}
+.pageBtn svg{width:16px;height:16px}
+.ellipsis{min-width:24px;text-align:center;color:var(--ink-soft);font-weight:800}

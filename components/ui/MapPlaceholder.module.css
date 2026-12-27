@@ -1,0 +1,15 @@
+.mapPh{
+  position:relative;border-radius:16px;overflow:hidden;min-height:150px;padding:16px;
+  background:
+    linear-gradient(rgba(60,131,233,.06),rgba(60,131,233,.06)),
+    repeating-linear-gradient(0deg,transparent 0 26px,rgba(60,131,233,.12) 26px 27px),
+    repeating-linear-gradient(90deg,transparent 0 26px,rgba(60,131,233,.12) 26px 27px),
+    #f4f8ff;
+  border:1px solid #dbe7fb;display:flex;flex-direction:column;gap:10px;justify-content:space-between;
+}
+.mapPin{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;box-shadow:0 0 0 8px rgba(60,131,233,.16);position:relative}
+.mapPin svg{width:20px;height:20px}
+.mapInfo{position:relative}
+.mapInfo strong{display:block;font-size:13.5px;font-weight:900}
+.mapInfo span{font-size:11.5px;color:var(--ink-soft);font-weight:600;line-height:1.9}
+.mapLink{align-self:flex-start;position:relative;background:rgba(255,255,255,.9)}

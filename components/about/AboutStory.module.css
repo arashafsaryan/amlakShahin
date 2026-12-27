@@ -1,0 +1,17 @@
+.story{position:relative}
+.grid{display:grid;gap:24px;align-items:center}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px}}
+.content{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.title{font-size:clamp(21px,3.2vw,31px);font-weight:900;letter-spacing:-.01em;line-height:1.5}
+.text{font-size:13.5px;color:var(--ink-2);line-height:2.05}
+.points{display:grid;gap:8px;margin-top:2px}
+.points li{display:flex;align-items:flex-start;gap:7px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.points svg{width:16px;height:16px;color:var(--green);margin-top:5px;flex:0 0 auto}
+.mediaWrap{min-width:0}
+.media{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/3;background:#eef2f9;box-shadow:var(--shadow-lg)}
+.mediaImg{object-fit:cover}
+.experienceBadge{position:absolute;bottom:16px;inset-inline-start:16px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:16px;padding:11px 14px;box-shadow:var(--shadow-md)}
+.expIcon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue-deep);flex:0 0 auto}
+.expIcon svg{width:20px;height:20px}
+.expText strong{display:block;font-size:19px;font-weight:900;color:var(--blue-dark);line-height:1.3}
+.expText span{font-size:11px;font-weight:700;color:var(--ink-soft)}

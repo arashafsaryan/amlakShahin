@@ -1,0 +1,10 @@
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);min-width:0}
+@media(min-width:768px){.panel{padding:24px}}
+.panelTitle{font-size:16px;font-weight:900;margin-bottom:4px}
+.panelSub{font-size:12.5px;color:var(--ink-soft);line-height:1.9;margin-bottom:14px}
+.formRow{display:grid;gap:13px;grid-template-columns:1fr}
+@media(min-width:600px){.formRow{grid-template-columns:repeat(2,1fr)}}
+.ltr{direction:ltr;text-align:right}
+.formNote{font-size:11px;color:var(--ink-soft);font-weight:600;line-height:1.9;margin-top:2px}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}

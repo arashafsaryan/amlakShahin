@@ -1,0 +1,7 @@
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.eyebrow{margin-bottom:8px}
+.title{font-size:clamp(21px,3.2vw,31px);font-weight:900;letter-spacing:-.01em;line-height:1.5}
+.sub{color:var(--ink-soft);font-size:13.5px;max-width:62ch;margin-top:6px}
+.linkMore{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--blue-deep);padding:8px 12px;border-radius:999px;background:var(--blue-soft);transition:background .2s,transform .2s}
+.linkMore:hover{background:#dbe9ff;transform:translateX(-2px)}
+.linkMore svg{width:15px;height:15px}
