@@ -2,11 +2,12 @@ import { Vazirmatn } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import BottomNav from '@/components/layout/BottomNav';
 import ToastProvider from '@/components/ui/ToastProvider';
 
 const vazirmatn = Vazirmatn({
   subsets: ['arabic', 'latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  weight: ['400', '500', '700', '800', '900'],
   variable: '--font-vazirmatn',
   display: 'swap'
 });
@@ -56,6 +57,7 @@ export default function RootLayout({ children }) {
             {children}
           </main>
           <Footer />
+          <BottomNav />
         </ToastProvider>
       </body>
     </html>

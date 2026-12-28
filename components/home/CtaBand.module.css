@@ -1,10 +1,30 @@
+.cta{padding-top:clamp(12px,2vw,24px);padding-bottom:clamp(34px,4.6vw,58px);overflow:hidden}
 .ctaBand{
-  position:relative;overflow:hidden;border-radius:var(--r-xl);padding:clamp(26px,4.5vw,46px);
-  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 55%,#1f3f6b 100%);
-  color:#fff;display:flex;flex-direction:column;gap:16px;align-items:flex-start;
-  box-shadow:var(--shadow-lg);
+  position:relative;overflow:hidden;isolation:isolate;
+  padding:clamp(36px,6vw,74px) clamp(20px,5vw,56px);
+  border-radius:40px;color:#fff;text-align:center;
+  background:
+    radial-gradient(55% 65% at 85% 0%,rgba(90,160,255,.5),transparent 62%),
+    radial-gradient(45% 55% at 8% 100%,rgba(243,141,15,.32),transparent 65%),
+    linear-gradient(150deg,#173766 0%,#0a2042 55%,#07182f 100%);
+  box-shadow:0 50px 100px -48px rgba(8,20,38,.9),inset 0 1px 0 rgba(255,255,255,.16);
 }
-.ctaBand::before{content:"";position:absolute;inset-inline-start:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(243,141,15,.45),transparent 70%)}
-.ctaBand h2{font-size:clamp(20px,3.2vw,30px);font-weight:900;line-height:1.5;position:relative;z-index:2;max-width:24ch}
-.ctaBand p{font-size:13.5px;color:rgba(255,255,255,.82);max-width:52ch;position:relative;z-index:2}
-.ctaActions{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:2}
+.ringOne,.ringTwo{
+  position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(255,255,255,.14);
+}
+.ringOne{width:420px;height:420px;inset-inline-end:-140px;top:-190px;box-shadow:0 0 0 40px rgba(255,255,255,.03)}
+.ringTwo{width:300px;height:300px;inset-inline-start:-120px;bottom:-170px;box-shadow:0 0 0 28px rgba(255,255,255,.03)}
+.ctaInner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:720px;margin-inline:auto}
+.tag{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;
+  font-size:11.5px;font-weight:800;color:#ffd18a;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.ctaBand h2{
+  font-size:clamp(25px,4.2vw,44px);font-weight:900;line-height:1.45;color:#fff;
+  text-shadow:0 14px 40px rgba(0,0,0,.3);
+}
+.ctaBand p{font-size:clamp(13px,1.5vw,15.5px);line-height:2;color:rgba(234,242,255,.78);max-width:56ch}
+.ctaActions{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin-top:8px}

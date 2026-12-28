@@ -1,1 +1,2 @@
 .shareRow{display:flex;flex-wrap:wrap;gap:8px}
+.shareRow :global(.btn){flex:1 1 auto}

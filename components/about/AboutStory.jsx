@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Check, ShieldCheck } from 'lucide-react';
+import { BadgeCheck, ShieldCheck, Sparkles } from 'lucide-react';
 import Reveal from '@/components/ui/Reveal';
 import { PAGE_IMAGES } from '@/lib/data';
 import { photo } from '@/lib/presentation';
@@ -17,41 +17,50 @@ export default function AboutStory() {
       <div className="container">
         <div className={styles.grid}>
           <Reveal className={styles.content}>
-            <span className="eyebrow">داستان ما</span>
+            <span className="eyebrow">داستان من</span>
             <h2 id="about-story-title" className={styles.title}>
-              بیش از یک دهه تجربه، در کنار خانه‌ی شما
+              بیش از یک دهه تجربه، <span className="gradient-text">در کنار خانه‌ی شما</span>
             </h2>
             <p className={styles.text}>
-              املاک شاهین فعالیت خود را با یک هدف ساده آغاز کرد: خرید، فروش و اجاره‌ی ملک
-              باید آسان، شفاف و قابل اعتماد باشد. امروز با بیش از ۱۲ سال تجربه، در کنار
-              هزاران خانواده و سرمایه‌گذار هستیم تا تصمیم‌های مهم ملکی‌شان را با اطمینان
-              بگیرند.
+              فعالیت من با یک هدف ساده شروع شد: خرید، فروش و اجاره‌ی ملک باید آسان، شفاف و
+              قابل اعتماد باشد. امروز با بیش از ۱۲ سال تجربه، در کنار هزاران خانواده و
+              سرمایه‌گذار هستم تا تصمیم‌های مهم ملکی خود را با اطمینان بگیرند.
             </p>
             <p className={styles.text}>
-              از آپارتمان‌های نوساز شهری تا ویلا، خانه‌های حیاط‌دار، زمین و واحدهای
-              تجاری؛ تیم ما در شهرهای تهران، کرج، اصفهان، شیراز، تبریز و کیش همراه شماست.
-              هر ملک را با دقت بررسی می‌کنیم و فقط گزینه‌هایی را پیشنهاد می‌دهیم که
-              خودمان به آن‌ها اعتماد داریم.
+              از آپارتمان‌های نوساز شهری تا ویلا، خانه‌های حیاط‌دار، زمین و واحدهای تجاری؛
+              در تهران، کرج، اصفهان، شیراز، تبریز و کیش همراه شما هستم. هر ملک را با دقت
+              بررسی می‌کنم و فقط گزینه‌هایی را پیشنهاد می‌دهم که خودم به آن‌ها اعتماد دارم.
             </p>
             <ul className={styles.points}>
               {STORY_POINTS.map((point) => (
                 <li key={point}>
-                  <Check size={16} aria-hidden="true" />
+                  <span className={styles.tick}>
+                    <BadgeCheck size={15} aria-hidden="true" />
+                  </span>
                   <span>{point}</span>
                 </li>
               ))}
             </ul>
+            <div className={styles.sign}>
+              <span className={styles.signName}>شاهین</span>
+              <span className={styles.signRole}>مشاور و کارشناس املاک</span>
+            </div>
           </Reveal>
 
-          <Reveal delay={0.12} className={styles.mediaWrap}>
+          <Reveal delay={0.1} className={styles.mediaWrap}>
             <div className={styles.media}>
+              <span className={styles.blob} aria-hidden="true" />
               <Image
                 src={photo(PAGE_IMAGES.story)}
                 alt="ویلای مدرن با استخر اختصاصی، نمونه‌ای از املاک شاهین"
                 fill
-                sizes="(max-width: 960px) 100vw, 530px"
+                sizes="(max-width: 960px) 100vw, 500px"
                 className={styles.mediaImg}
               />
+              <span className={styles.quotePill}>
+                <Sparkles size={14} aria-hidden="true" />
+                یک مشاور، تمام مسیر
+              </span>
               <div className={styles.experienceBadge}>
                 <span className={styles.expIcon}>
                   <ShieldCheck size={20} aria-hidden="true" />

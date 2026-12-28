@@ -1,6 +1,7 @@
 'use client';
 
-import { RotateCcw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { CITIES, TYPES } from '@/lib/data';
 import {
   AREA_OPTIONS,
@@ -14,6 +15,7 @@ import {
 import styles from './PropertyFilters.module.css';
 
 export default function PropertyFilters({ filters, onChange, onReset }) {
+  const [showAll, setShowAll] = useState(false);
   const regions = regionsFor(filters.city);
   const hoods = hoodsFor(filters.city, filters.region);
 
@@ -40,7 +42,15 @@ export default function PropertyFilters({ filters, onChange, onReset }) {
       onSubmit={(event) => event.preventDefault()}
       aria-label="فیلتر املاک"
     >
-      <div className={styles.filterGrid}>
+      <div className={styles.filterHead}>
+        <span className={styles.filterTitle}>
+          <SlidersHorizontal size={16} aria-hidden="true" />
+          فیلتر هوشمند املاک
+        </span>
+        <span className={styles.filtersNote}>فیلترها به‌صورت زنده اعمال می‌شوند.</span>
+      </div>
+
+      <div className={`${styles.filterGrid} ${showAll ? styles.expanded : ''}`}>
         <div className={`field ${styles.fieldSearch}`}>
           <label htmlFor="filter-q">جستجو</label>
           <div className={styles.inputIcon}>
@@ -89,7 +99,7 @@ export default function PropertyFilters({ filters, onChange, onReset }) {
           </select>
         </div>
 
-        <div className="field">
+        <div className={`field ${styles.extra}`}>
           <label htmlFor="filter-city">شهر</label>
           <select
             id="filter-city"
@@ -106,7 +116,7 @@ export default function PropertyFilters({ filters, onChange, onReset }) {
           </select>
         </div>
 
-        <div className="field">
+        <div className={`field ${styles.extra}`}>
           <label htmlFor="filter-region">منطقه</label>
           <select
             id="filter-region"
@@ -123,7 +133,7 @@ export default function PropertyFilters({ filters, onChange, onReset }) {
           </select>
         </div>
 
-        <div className="field">
+        <div className={`field ${styles.extra}`}>
           <label htmlFor="filter-hood">محله</label>
           <select
             id="filter-hood"
@@ -140,7 +150,7 @@ export default function PropertyFilters({ filters, onChange, onReset }) {
           </select>
         </div>
 
-        <div className="field">
+        <div className={`field ${styles.extra}`}>
           <label htmlFor="filter-price">محدوده قیمت</label>
           <select
             id="filter-price"
@@ -161,7 +171,7 @@ export default function PropertyFilters({ filters, onChange, onReset }) {
           </select>
         </div>
 
-        <div className="field">
+        <div className={`field ${styles.extra}`}>
           <label htmlFor="filter-area">متراژ</label>
           <select
             id="filter-area"
@@ -178,7 +188,7 @@ export default function PropertyFilters({ filters, onChange, onReset }) {
           </select>
         </div>
 
-        <div className="field">
+        <div className={`field ${styles.extra}`}>
           <label htmlFor="filter-rooms">تعداد خواب</label>
           <select
             id="filter-rooms"
@@ -201,9 +211,15 @@ export default function PropertyFilters({ filters, onChange, onReset }) {
           <RotateCcw size={15} aria-hidden="true" />
           حذف فیلترها
         </button>
-        <span className={styles.filtersNote}>
-          فیلترها به‌صورت زنده اعمال می‌شوند.
-        </span>
+        <button
+          type="button"
+          className={`btn btn-ghost btn-sm ${styles.moreBtn}`}
+          onClick={() => setShowAll((value) => !value)}
+          aria-expanded={showAll}
+        >
+          <SlidersHorizontal size={15} aria-hidden="true" />
+          {showAll ? 'بستن فیلترهای بیشتر' : 'فیلترهای بیشتر'}
+        </button>
       </div>
     </form>
   );

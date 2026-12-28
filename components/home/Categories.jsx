@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import SectionHead from '@/components/ui/SectionHead';
 import Reveal from '@/components/ui/Reveal';
 import { CATEGORIES } from '@/lib/data';
@@ -9,12 +10,13 @@ import styles from './Categories.module.css';
 
 export default function Categories() {
   return (
-    <section className="section" aria-labelledby="categories-title">
+    <section className={`section ${styles.categories}`} aria-labelledby="categories-title">
       <div className="container">
         <Reveal>
           <SectionHead
-            title="دسته‌بندی املاک"
-            subtitle="ملک مورد نظر خود را بر اساس نوع ملک پیدا کنید؛ از آپارتمان‌های شهری تا ویلا و زمین."
+            eyebrow="دسته‌بندی املاک"
+            title="ملک مورد نظرت را از اینجا شروع کن"
+            subtitle="از آپارتمان‌های شهری تا ویلا، زمین و واحد تجاری؛ دسته‌ی دلخواهت را انتخاب کن تا فقط گزینه‌های مرتبط را ببینی."
             titleId="categories-title"
           />
         </Reveal>
@@ -29,13 +31,17 @@ export default function Categories() {
                   className={styles.catCard}
                   title={category.desc}
                 >
-                  <span className={styles.catIco}>
-                    <Icon size={22} aria-hidden="true" />
+                  <span className={styles.catTop}>
+                    <span className={styles.catIco}>
+                      <Icon size={24} aria-hidden="true" />
+                    </span>
+                    <span className={styles.catArrow} aria-hidden="true">
+                      <ArrowLeft size={16} />
+                    </span>
                   </span>
                   <span className={styles.catName}>{category.type}</span>
-                  <span className={styles.catCount}>
-                    {faNum(categoryCount(category.type))} ملک
-                  </span>
+                  <span className={styles.catDesc}>{category.desc}</span>
+                  <span className={styles.catCount}>{faNum(categoryCount(category.type))} ملک فعال</span>
                 </Link>
               </Reveal>
             );

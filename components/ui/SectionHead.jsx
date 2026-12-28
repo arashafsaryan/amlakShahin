@@ -8,11 +8,12 @@ export default function SectionHead({
   subtitle,
   moreHref,
   moreLabel = 'مشاهده همه',
-  titleId
+  titleId,
+  light = false
 }) {
   return (
-    <div className={styles.head}>
-      <div>
+    <div className={`${styles.head} ${light ? styles.light : ''}`.trim()}>
+      <div className={styles.copy}>
         {eyebrow && <span className={`eyebrow ${styles.eyebrow}`}>{eyebrow}</span>}
         <h2 id={titleId} className={styles.title}>
           {title}
@@ -21,8 +22,10 @@ export default function SectionHead({
       </div>
       {moreHref && (
         <Link href={moreHref} className={styles.linkMore}>
-          {moreLabel}
-          <ArrowLeft size={15} aria-hidden="true" />
+          <span>{moreLabel}</span>
+          <span className={styles.moreArrow} aria-hidden="true">
+            <ArrowLeft size={15} />
+          </span>
         </Link>
       )}
     </div>

@@ -1,21 +1,24 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Building2,
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
   List as ListIcon,
-  RotateCcw
+  RotateCcw,
+  X
 } from 'lucide-react';
 import PropertyCard from '@/components/ui/PropertyCard';
 import EmptyState from '@/components/ui/EmptyState';
 import PropertyFilters from './PropertyFilters';
 import { PROPERTIES } from '@/lib/data';
 import {
+  AREA_OPTIONS,
   DEFAULT_FILTERS,
+  PRICE_GROUPS,
+  ROOM_OPTIONS,
   SORT_OPTIONS,
   buildPropertyQuery,
   filterProperties,
@@ -42,7 +45,6 @@ function getPageItems(totalPages, currentPage) {
 
 export default function PropertiesExplorer({ initialFilters }) {
   const [filters, setFilters] = useState(initialFilters || DEFAULT_FILTERS);
-  const reduceMotion = useReducedMotion();
 
   const matched = useMemo(() => filterProperties(PROPERTIES, filters), [filters]);
   const { items, total, totalPages, currentPage } = useMemo(
@@ -58,11 +60,11 @@ export default function PropertiesExplorer({ initialFilters }) {
     }
   }, [filters, currentPage]);
 
-  const applyFilters = useCallback((patch, keepPage = false) => {
+  const applyFilters = useCallback((patch) => {
     setFilters((previous) => ({
       ...previous,
       ...patch,
-      page: keepPage ? previous.page : 1
+      page: 1
     }));
   }, []);
 
@@ -74,7 +76,7 @@ export default function PropertiesExplorer({ initialFilters }) {
     }));
   }, []);
 
-  // Links to /properties outside the explorer (header, footer, mobile menu) mean
+  // Links to /properties outside the explorer (header, footer, bottom nav) mean
   // "show all properties". Reset local filter state before Next handles the link.
   useEffect(() => {
     function handleDocumentClick(event) {
@@ -99,9 +101,43 @@ export default function PropertiesExplorer({ initialFilters }) {
     return () => document.removeEventListener('click', handleDocumentClick, true);
   }, []);
 
+  const activeChips = useMemo(() => {
+    const chips = [];
+    if (filters.q.trim()) chips.push({ key: 'q', label: `جستجو: ${filters.q.trim()}` });
+    if (filters.tx !== 'همه') chips.push({ key: 'tx', label: filters.tx });
+    if (filters.type) chips.push({ key: 'type', label: filters.type });
+    if (filters.city) chips.push({ key: 'city', label: filters.city });
+    if (filters.region) chips.push({ key: 'region', label: filters.region });
+    if (filters.hood) chips.push({ key: 'hood', label: filters.hood });
+    if (filters.price) {
+      const group = PRICE_GROUPS[filters.price.startsWith('rent:') ? 'rent' : 'sale'];
+      const option = group.find((item) => item.value === filters.price);
+      if (option) chips.push({ key: 'price', label: option.label });
+    }
+    if (filters.area) {
+      const option = AREA_OPTIONS.find((item) => item.value === filters.area);
+      if (option) chips.push({ key: 'area', label: option.label });
+    }
+    if (filters.rooms) {
+      const option = ROOM_OPTIONS.find((item) => item.value === filters.rooms);
+      if (option) chips.push({ key: 'rooms', label: `${option.label} خواب` });
+    }
+    return chips;
+  }, [filters]);
+
+  function removeChip(key) {
+    if (key === 'city') applyFilters({ city: '', region: '', hood: '' });
+    else if (key === 'region') applyFilters({ region: '', hood: '' });
+    else if (key === 'tx') applyFilters({ tx: 'همه' });
+    else applyFilters({ [key]: '' });
+  }
+
   function goToPage(page) {
     if (page < 1 || page > totalPages || page === currentPage) return;
     setFilters((previous) => ({ ...previous, page }));
+    const reduceMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById('property-results')?.scrollIntoView({
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'start'
@@ -109,6 +145,7 @@ export default function PropertiesExplorer({ initialFilters }) {
   }
 
   const pageItems = getPageItems(totalPages, currentPage);
+  const viewKey = `${currentPage}-${filters.sort}-${filters.view}-${filters.tx}-${filters.type}-${filters.city}-${filters.region}-${filters.hood}-${filters.price}-${filters.area}-${filters.rooms}-${filters.q}`;
 
   return (
     <section className={styles.section} aria-label="جستجو و نتایج املاک">
@@ -121,7 +158,9 @@ export default function PropertiesExplorer({ initialFilters }) {
 
         <div className={styles.resultsBar} id="property-results">
           <div className={styles.resultsCount} role="status" aria-live="polite">
-            <Building2 size={15} aria-hidden="true" />
+            <span className={styles.countIco}>
+              <Building2 size={16} aria-hidden="true" />
+            </span>
             <span>
               <strong>{faNum(total)}</strong> ملک پیدا شد
             </span>
@@ -147,7 +186,7 @@ export default function PropertiesExplorer({ initialFilters }) {
                 className={filters.view === 'grid' ? styles.active : ''}
                 aria-label="نمایش شبکه‌ای"
                 aria-pressed={filters.view === 'grid'}
-                onClick={() => applyFilters({ view: 'grid' }, true)}
+                onClick={() => setFilters((previous) => ({ ...previous, view: 'grid' }))}
               >
                 <LayoutGrid size={17} aria-hidden="true" />
               </button>
@@ -156,7 +195,7 @@ export default function PropertiesExplorer({ initialFilters }) {
                 className={filters.view === 'list' ? styles.active : ''}
                 aria-label="نمایش لیستی"
                 aria-pressed={filters.view === 'list'}
-                onClick={() => applyFilters({ view: 'list' }, true)}
+                onClick={() => setFilters((previous) => ({ ...previous, view: 'list' }))}
               >
                 <ListIcon size={17} aria-hidden="true" />
               </button>
@@ -164,48 +203,60 @@ export default function PropertiesExplorer({ initialFilters }) {
           </div>
         </div>
 
+        {activeChips.length > 0 && (
+          <div className={styles.activeRow} aria-label="فیلترهای فعال">
+            <span className={styles.activeTitle}>فیلترهای فعال:</span>
+            <div className={styles.activeChips}>
+              {activeChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  className={styles.activeChip}
+                  onClick={() => removeChip(chip.key)}
+                  aria-label={`حذف فیلتر ${chip.label}`}
+                >
+                  <span>{chip.label}</span>
+                  <X size={13} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {items.length === 0 ? (
-          <EmptyState
-            title="ملکی با این مشخصات پیدا نشد"
-            text="فیلترها را تغییر دهید یا همه‌ی فیلترها را حذف کنید تا دوباره همه‌ی املاک را ببینید."
-          >
-            <button type="button" className="btn btn-primary" onClick={resetFilters}>
-              <RotateCcw size={16} aria-hidden="true" />
-              حذف فیلترها
-            </button>
-          </EmptyState>
+          <div className={styles.emptyWrap}>
+            <EmptyState
+              title="ملکی با این مشخصات پیدا نشد"
+              text="فیلترها را تغییر دهید یا همه‌ی فیلترها را حذف کنید تا دوباره همه‌ی املاک را ببینید."
+            >
+              <button type="button" className="btn btn-primary" onClick={resetFilters}>
+                <RotateCcw size={16} aria-hidden="true" />
+                حذف فیلترها
+              </button>
+            </EmptyState>
+          </div>
         ) : (
-          <motion.div
-            layout
+          <div
+            key={viewKey}
             className={`${styles.cardsGrid} ${filters.view === 'list' ? styles.isList : ''}`}
           >
-            <AnimatePresence mode="popLayout" initial={false}>
-              {items.map((property, index) => (
-                <motion.div
-                  key={property.id}
-                  layout
-                  className={styles.cardWrap}
-                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-                  transition={{
-                    duration: 0.35,
-                    delay: reduceMotion ? 0 : index * 0.035,
-                    ease: EASE
-                  }}
-                >
-                  <PropertyCard property={property} view={filters.view} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+            {items.map((property, index) => (
+              <div
+                key={property.id}
+                className={styles.cardWrap}
+                style={{ '--card-delay': `${Math.min(index, 8) * 45}ms` }}
+              >
+                <PropertyCard property={property} view={filters.view} />
+              </div>
+            ))}
+          </div>
         )}
 
         {items.length > 0 && totalPages > 1 && (
           <nav className={styles.pagination} aria-label="صفحه‌بندی املاک">
             <button
               type="button"
-              className={styles.pageBtn}
+              className={styles.pageNav}
               onClick={() => goToPage(currentPage - 1)}
               disabled={currentPage === 1}
               aria-label="صفحه‌ی قبلی"
@@ -214,28 +265,30 @@ export default function PropertiesExplorer({ initialFilters }) {
               قبلی
             </button>
 
-            {pageItems.map((item) =>
-              typeof item === 'number' ? (
-                <button
-                  key={item}
-                  type="button"
-                  className={`${styles.pageBtn} ${item === currentPage ? styles.current : ''}`}
-                  onClick={() => goToPage(item)}
-                  aria-label={`صفحه‌ی ${faNum(item)}`}
-                  aria-current={item === currentPage ? 'page' : undefined}
-                >
-                  {faNum(item)}
-                </button>
-              ) : (
-                <span key={item} className={styles.ellipsis} aria-hidden="true">
-                  …
-                </span>
-              )
-            )}
+            <div className={styles.pageNums}>
+              {pageItems.map((item) =>
+                typeof item === 'number' ? (
+                  <button
+                    key={item}
+                    type="button"
+                    className={`${styles.pageBtn} ${item === currentPage ? styles.current : ''}`}
+                    onClick={() => goToPage(item)}
+                    aria-label={`صفحه‌ی ${faNum(item)}`}
+                    aria-current={item === currentPage ? 'page' : undefined}
+                  >
+                    {faNum(item)}
+                  </button>
+                ) : (
+                  <span key={item} className={styles.ellipsis} aria-hidden="true">
+                    …
+                  </span>
+                )
+              )}
+            </div>
 
             <button
               type="button"
-              className={styles.pageBtn}
+              className={styles.pageNav}
               onClick={() => goToPage(currentPage + 1)}
               disabled={currentPage === totalPages}
               aria-label="صفحه‌ی بعدی"

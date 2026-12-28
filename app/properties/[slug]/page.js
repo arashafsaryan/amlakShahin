@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import {
+  BadgeCheck,
   Bath,
   BedDouble,
   Car,
@@ -12,6 +13,7 @@ import {
   Phone,
   Ruler,
   Share2,
+  ShieldCheck,
   Sparkles
 } from 'lucide-react';
 import Breadcrumb from '@/components/ui/Breadcrumb';
@@ -21,7 +23,7 @@ import PropertyGrid from '@/components/ui/PropertyGrid';
 import Reveal from '@/components/ui/Reveal';
 import Gallery from '@/components/properties/Gallery';
 import ShareRow from '@/components/properties/ShareRow';
-import { AGENTS, PROPERTIES } from '@/lib/data';
+import { PROPERTIES, SHAHIN } from '@/lib/data';
 import { faNum, formatPrice, telLink, toFa, waLink } from '@/lib/format';
 import {
   badgeClass,
@@ -61,10 +63,9 @@ export default async function PropertyDetailPage({ params }) {
 
   if (!property) notFound();
 
-  const agent = AGENTS.find((item) => item.id === property.agent) || AGENTS[0];
   const badges = getPropertyBadges(property);
   const similar = getSimilarProperties(PROPERTIES, property, 3);
-  const waText = `سلام، درباره‌ی «${property.title}» در ${property.hood}، ${property.city} سؤال دارم.`;
+  const waText = `سلام شاهین، درباره‌ی «${property.title}» در ${property.hood}، ${property.city} سؤال دارم.`;
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${property.lat},${property.lng}`;
 
   const metaItems = [
@@ -130,7 +131,7 @@ export default async function PropertyDetailPage({ params }) {
                 {property.title}
               </h1>
               <p className={styles.detailLoc}>
-                <MapPin size={14} aria-hidden="true" />
+                <MapPin size={15} aria-hidden="true" />
                 <span>{property.address}</span>
               </p>
             </div>
@@ -148,7 +149,7 @@ export default async function PropertyDetailPage({ params }) {
             {metaItems.map(({ label, value, Icon }) => (
               <div key={label} className={styles.metaItem}>
                 <span className={styles.k}>
-                  <Icon size={13} aria-hidden="true" />
+                  <Icon size={14} aria-hidden="true" />
                   {label}
                 </span>
                 <span className={styles.v}>{value}</span>
@@ -163,9 +164,8 @@ export default async function PropertyDetailPage({ params }) {
             </h2>
             <p className={styles.prose}>{property.description}</p>
             <p className={styles.prose}>
-              برای هماهنگی بازدید یا دریافت اطلاعات بیشتر درباره‌ی این ملک، با مشاور
-              اختصاصی آن تماس بگیرید. کارشناسان شاهین در تمام مراحل بازدید، مذاکره و
-              تنظیم قرارداد همراه شما هستند.
+              برای هماهنگی بازدید یا دریافت اطلاعات بیشتر درباره‌ی این ملک، مستقیم با شاهین
+              تماس بگیرید. در تمام مراحل بازدید، مذاکره و تنظیم قرارداد همراه شما هستم.
             </p>
           </section>
 
@@ -205,25 +205,38 @@ export default async function PropertyDetailPage({ params }) {
             className={`${styles.panel} ${styles.agentCard}`}
             aria-labelledby="agent-title"
           >
-            <Image
-              src={photo(agent.img)}
-              alt={`${agent.name}، ${agent.role}`}
-              width={76}
-              height={76}
-              sizes="76px"
-            />
+            <span className={styles.agentFrame}>
+              <Image
+                src={photo(SHAHIN.img)}
+                alt={`${SHAHIN.name}، ${SHAHIN.role}`}
+                width={84}
+                height={84}
+                sizes="84px"
+              />
+            </span>
             <h2 id="agent-title" className={styles.agentName}>
-              {agent.name}
+              {SHAHIN.name}
             </h2>
-            <p className={styles.agentRole}>{agent.role}</p>
+            <p className={styles.agentRole}>{SHAHIN.role}</p>
+
+            <ul className={styles.agentTrust}>
+              <li>
+                <BadgeCheck size={14} aria-hidden="true" />
+                پاسخگویی مستقیم
+              </li>
+              <li>
+                <ShieldCheck size={14} aria-hidden="true" />
+                قرارداد امن
+              </li>
+            </ul>
 
             <div className={styles.agentActions}>
-              <a href={telLink(agent.phone)} className="btn btn-primary btn-block">
+              <a href={telLink(SHAHIN.phone)} className="btn btn-primary btn-block">
                 <Phone size={18} aria-hidden="true" />
-                تماس با مشاور
+                تماس با شاهین
               </a>
               <a
-                href={waLink(agent.phone, waText)}
+                href={waLink(SHAHIN.phone, waText)}
                 className="btn btn-ghost btn-block"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -257,6 +270,7 @@ export default async function PropertyDetailPage({ params }) {
         <section className={styles.similar} aria-labelledby="similar-title">
           <Reveal>
             <SectionHead
+              eyebrow="پیشنهاد مشابه"
               title="املاک مشابه"
               subtitle="گزینه‌های نزدیک به این ملک از نظر نوع، شهر و نوع معامله."
               moreHref="/properties"

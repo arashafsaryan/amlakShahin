@@ -1,1 +1,10 @@
-.reveal{min-width:0}
+.reveal{
+  opacity:0;
+  transform:translate3d(0,24px,0) scale(.985);
+  transition:opacity .7s var(--ease) var(--reveal-delay,0s),transform .7s var(--ease) var(--reveal-delay,0s);
+}
+.shown{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}

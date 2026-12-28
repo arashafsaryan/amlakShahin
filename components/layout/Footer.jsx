@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { ChevronLeft, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { ArrowUp, ChevronLeft, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import Brand from './Brand';
+import Bubbles from '@/components/ui/Bubbles';
+import Wave from '@/components/ui/Wave';
 import { InstagramIcon, LinkedinIcon } from '@/components/ui/SocialIcons';
 import { CONTACT, NAV_ITEMS, PROPERTIES } from '@/lib/data';
 import { telLink, waLink } from '@/lib/format';
@@ -12,7 +14,10 @@ export default function Footer() {
 
   return (
     <footer className={styles.siteFooter}>
-      <div className="container">
+      <Wave position="top" fill="#081426" accent="rgba(60,131,233,.18)" />
+      <Bubbles tone="dark" count={4} />
+
+      <div className={`container ${styles.inner}`}>
         <div className={styles.footerGrid}>
           <div className={styles.footerBrand}>
             <Brand light />
@@ -77,7 +82,7 @@ export default function Footer() {
           </div>
 
           <div className={styles.footerCol}>
-            <h4>تماس با ما</h4>
+            <h4>تماس با شاهین</h4>
             <ul>
               <li>
                 <a href={telLink(CONTACT.phone)}>
@@ -118,6 +123,9 @@ export default function Footer() {
           <span className={styles.footerNote}>
             اطلاعات و قیمت‌های نمایش‌داده‌شده نمونه هستند و ممکن است تغییر کنند.
           </span>
+          <a href="#main" className={styles.toTop} aria-label="بازگشت به بالای صفحه">
+            <ArrowUp size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

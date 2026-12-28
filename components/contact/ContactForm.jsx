@@ -66,7 +66,7 @@ export default function ContactForm() {
       setStatus('idle');
       setSuccess(true);
       setValues(EMPTY_FORM);
-      showToast('پیام شما ثبت شد. به‌زودی با شما تماس می‌گیریم.');
+      showToast('پیام شما ثبت شد. به‌زودی با شما تماس می‌گیرم.');
     }, 650);
   }
 
@@ -78,12 +78,12 @@ export default function ContactForm() {
         فرم درخواست مشاوره
       </h2>
       <p className={styles.panelSub}>
-        فرم زیر را تکمیل کنید؛ کارشناسان ما در اولین فرصت با شما تماس می‌گیرند.
+        فرم زیر را تکمیل کنید؛ خودم در اولین فرصت با شما تماس می‌گیرم.
       </p>
 
       <div className="form-success" role="status" hidden={!success}>
         <CircleCheck size={18} aria-hidden="true" />
-        پیام شما با موفقیت ثبت شد. کارشناسان ما به‌زودی با شما تماس می‌گیرند.
+        پیام شما با موفقیت ثبت شد. شاهین به‌زودی با شما تماس می‌گیرد.
       </div>
 
       <form className="form" onSubmit={handleSubmit} noValidate>

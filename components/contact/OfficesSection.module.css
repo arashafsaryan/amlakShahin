@@ -1,11 +1,36 @@
-.officeGrid{display:grid;gap:12px;grid-template-columns:1fr}
-@media(min-width:760px){.officeGrid{grid-template-columns:repeat(2,1fr)}}
-.officeCell{display:flex;min-width:0}
-.officeCell > *{width:100%}
-.office{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;height:100%;box-shadow:var(--shadow-xs)}
-.office h3{font-size:14px;font-weight:900;margin-bottom:4px}
-.office p{font-size:12.5px;color:var(--ink-soft);line-height:1.95}
-.officeMeta{display:grid;gap:7px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
-.officeMeta li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.9}
-.officeMeta svg{width:15px;height:15px;color:var(--blue-deep);margin-top:5px;flex:0 0 auto}
-.officeMeta a:hover{color:var(--blue-deep)}
+.officeGrid{display:grid;grid-template-columns:1fr;gap:16px}
+.officeCell{min-width:0}
+.office{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;gap:12px;height:100%;
+  padding:26px 24px;border-radius:30px;
+  background:rgba(255,255,255,.84);
+  border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 28px 58px -40px rgba(11,33,72,.5),inset 0 1px 0 #fff;
+  transition:transform .32s var(--ease),box-shadow .32s,border-color .32s;
+}
+.office:hover{transform:translateY(-5px);border-color:rgba(60,131,233,.3);box-shadow:0 38px 70px -40px rgba(11,33,72,.55)}
+.office::before{
+  content:"";position:absolute;z-index:-1;width:200px;height:200px;border-radius:50%;
+  inset-inline-end:-80px;top:-90px;
+  background:radial-gradient(circle at 40% 40%,rgba(60,131,233,.16),transparent 68%);
+}
+.office::after{
+  content:"";position:absolute;inset-inline:0;top:0;height:4px;
+  background:var(--grad-brand);
+}
+.officeCell:nth-child(2n) .office::after{background:var(--grad-warm)}
+.office h3{font-size:19px;font-weight:900;color:var(--ink);line-height:1.6}
+.office > p{font-size:12.5px;line-height:2;color:var(--ink-soft)}
+.officeMeta{display:grid;gap:10px;margin-top:auto;padding-top:14px;border-top:1px dashed rgba(60,131,233,.2)}
+.officeMeta li{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.9;color:var(--ink-2);font-weight:600}
+.officeMeta svg{color:var(--blue);margin-top:4px;flex:0 0 auto}
+.officeMeta a{color:var(--blue-deep);font-weight:800;transition:color .2s}
+.officeMeta a:hover{color:var(--orange)}
+
+@media(min-width:800px){
+  .officeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .office{padding:30px 28px}
+}

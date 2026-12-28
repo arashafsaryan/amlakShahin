@@ -1,0 +1,94 @@
+.brand{position:relative;overflow:hidden;isolation:isolate}
+.brand::before{
+  content:"";position:absolute;z-index:-1;width:560px;height:560px;border-radius:50%;
+  inset-inline-end:-180px;top:4%;
+  background:radial-gradient(circle at 40% 40%,rgba(60,131,233,.14),transparent 66%);
+}
+.inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr;gap:34px;align-items:center;
+}
+.mediaWrap{display:flex;justify-content:center;min-width:0}
+.media{
+  position:relative;width:min(100%,380px);aspect-ratio:4 / 4.7;
+}
+.ring{
+  position:absolute;inset:-14px -14px 26px -14px;border-radius:44% 56% 48% 52% / 42% 44% 56% 58%;
+  background:linear-gradient(140deg,rgba(60,131,233,.9),rgba(243,141,15,.85));
+  filter:blur(2px);opacity:.9;
+  animation:blob 14s ease-in-out infinite;
+}
+.portrait{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;
+  border-radius:44% 56% 48% 52% / 42% 44% 56% 58%;
+  border:6px solid #fff;
+  box-shadow:0 40px 80px -40px rgba(11,33,72,.6);
+}
+.expBadge{
+  position:absolute;bottom:12%;inset-inline-end:-8px;z-index:2;
+  display:flex;align-items:center;gap:9px;padding:11px 16px 11px 12px;border-radius:20px;
+  background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 24px 50px -24px rgba(11,33,72,.55);
+  font-size:11px;font-weight:700;color:var(--ink-soft);line-height:1.6;
+}
+.expBadge small{display:block;font-weight:600;font-size:10px}
+.expNum{
+  display:grid;place-items:center;width:50px;height:50px;border-radius:16px;flex:0 0 auto;
+  font-size:15px;font-weight:900;color:#fff;background:var(--grad-brand);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+.verified{
+  position:absolute;top:8%;inset-inline-start:-10px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;
+  font-size:11px;font-weight:800;color:var(--blue-deep);background:rgba(255,255,255,.92);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 36px -22px rgba(11,33,72,.5);
+}
+.verified svg{color:var(--blue)}
+
+.content{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.title{font-size:clamp(24px,3.4vw,38px);font-weight:900;line-height:1.5;text-wrap:balance}
+.text{font-size:14px;line-height:2;color:var(--ink-soft);max-width:58ch}
+.points{display:grid;gap:8px;margin-top:2px}
+.points li{display:flex;align-items:flex-start;gap:9px;font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.9}
+.tick{
+  display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:0 0 auto;margin-top:4px;
+  background:var(--blue-soft);color:var(--blue-deep);
+}
+.tick svg{width:14px;height:14px}
+.quote{
+  position:relative;margin:6px 0 2px;padding:18px 20px 18px 22px;border-radius:22px;
+  background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 20px 44px -34px rgba(11,33,72,.46);
+  font-size:13.5px;line-height:2;color:var(--ink-2);font-weight:600;
+}
+.quote svg{color:var(--orange);margin-bottom:6px}
+.quote::before{
+  content:"";position:absolute;inset-inline-start:0;top:18px;bottom:18px;width:4px;border-radius:999px;
+  background:var(--grad-warm);
+}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.more{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 6px;margin-inline-start:4px;
+  font-size:12.5px;font-weight:800;color:var(--blue-deep);
+  transition:gap .25s var(--ease),color .25s;
+}
+.more:hover{gap:10px;color:#1f4f8f}
+
+@keyframes blob{
+  0%,100%{border-radius:44% 56% 48% 52% / 42% 44% 56% 58%;transform:rotate(0deg)}
+  50%{border-radius:52% 48% 58% 42% / 50% 56% 44% 50%;transform:rotate(4deg)}
+}
+
+@media(min-width:620px){
+  .brand :global(.btn){min-height:48px}
+}
+@media(min-width:900px){
+  .inner{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:48px}
+  .media{width:min(100%,390px)}
+}
+@media(max-width:400px){
+  .expBadge{inset-inline-end:0;padding:9px 12px 9px 10px}
+  .verified{inset-inline-start:0}
+}

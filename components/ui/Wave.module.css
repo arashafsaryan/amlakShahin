@@ -1,0 +1,8 @@
+.wave{
+  position:absolute;inset-inline:0;width:100%;line-height:0;pointer-events:none;z-index:4;
+}
+.wave svg{display:block;width:100%;height:clamp(44px,6vw,92px)}
+.bottom{bottom:-1px}
+.top{top:-1px;transform:rotate(180deg)}
+.front{transition:none}
+.back{opacity:.9}

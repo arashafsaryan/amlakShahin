@@ -1,6 +1,6 @@
-import PageHeader from '@/components/ui/PageHeader';
+import PageHero from '@/components/ui/PageHero';
 import PropertiesExplorer from '@/components/properties/PropertiesExplorer';
-import { PROPERTIES } from '@/lib/data';
+import { PAGE_IMAGES, PROPERTIES } from '@/lib/data';
 import { filtersFromSearchParams } from '@/lib/filters';
 import { toFa } from '@/lib/format';
 
@@ -21,14 +21,15 @@ export default async function PropertiesPage({ searchParams }) {
 
   return (
     <>
-      <PageHeader
+      <PageHero
+        image={PAGE_IMAGES.properties}
+        eyebrow="املاک شاهین"
+        title="ملک مناسب خود را هوشمندانه پیدا کنید"
+        description={`${toFa(PROPERTIES.length)} ملک فعال در شهرهای مختلف؛ با فیلترهای هوشمند و جستجوی زنده، دقیقاً همان چیزی را پیدا کنید که دنبالش هستید.`}
         breadcrumb={[
           { label: 'خانه', href: '/' },
           { label: 'املاک' }
         ]}
-        eyebrow="املاک شاهین"
-        title="جستجوی املاک"
-        subtitle={`${toFa(PROPERTIES.length)} ملک فعال در شهرهای مختلف؛ با فیلترهای هوشمند، ملک مناسب خود را سریع‌تر پیدا کنید.`}
       />
       <PropertiesExplorer
         key={JSON.stringify(initialFilters)}

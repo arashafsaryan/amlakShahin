@@ -1,31 +1,54 @@
 .pCard{
-  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
-  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;height:100%;
+  position:relative;overflow:hidden;isolation:isolate;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:28px;
+  box-shadow:0 24px 50px -38px rgba(11,33,72,.5),inset 0 1px 0 #fff;
+  display:flex;flex-direction:column;height:100%;
   transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;
 }
-.pCard:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:#d5e2fb}
+.pCard:hover{transform:translateY(-7px);box-shadow:0 38px 70px -36px rgba(11,33,72,.55);border-color:rgba(60,131,233,.3)}
 .pMedia{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#eef2f9}
 .pImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.pCard:hover .pImg{transform:scale(1.06)}
-.pBadges{position:absolute;top:11px;inset-inline-start:11px;display:flex;gap:6px;z-index:2}
-.pChip{position:absolute;bottom:11px;inset-inline-end:11px;background:rgba(11,15,24,.62);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px);z-index:2}
-.pBody{padding:14px 15px 15px;display:flex;flex-direction:column;gap:10px;flex:1}
-.pTitle{display:block;font-size:15.5px;font-weight:900;line-height:1.65;transition:color .2s}
+.pCard:hover .pImg{transform:scale(1.07)}
+.pShade{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,14,30,.22) 0%,transparent 30%,transparent 62%,rgba(6,14,30,.42) 100%);
+}
+.pBadges{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
+.pChip{
+  position:absolute;bottom:12px;inset-inline-end:12px;z-index:2;
+  background:rgba(8,20,40,.5);color:#fff;font-size:11px;font-weight:800;
+  padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.pBody{padding:17px 18px 18px;display:flex;flex-direction:column;gap:11px;flex:1}
+.pTitle{display:block;font-size:16px;font-weight:900;line-height:1.65;color:var(--ink);transition:color .2s}
 .pTitle:hover{color:var(--blue-deep)}
 .pLoc{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-soft);margin-top:4px;font-weight:500}
 .pLoc svg{width:13px;height:13px;color:var(--blue)}
-.pMeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:10px;font-weight:600}
+.pMeta{
+  display:flex;flex-wrap:wrap;gap:7px 13px;font-size:11.5px;color:var(--ink-soft);
+  border-top:1px dashed rgba(60,131,233,.2);padding-top:11px;font-weight:600;
+}
 .pMeta li{display:flex;align-items:center;gap:5px}
 .pMeta svg{width:14px;height:14px;color:var(--blue-deep)}
-.pFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:2px;flex-wrap:wrap}
-.pPrice{font-weight:900;color:var(--blue-deep);font-size:14.5px;line-height:1.5}
-.pPrice small{display:block;font-weight:700;font-size:10.5px;color:var(--ink-soft)}
-.pBtn{flex:0 0 auto}
+.pFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.pPrice{
+  font-weight:900;font-size:15px;line-height:1.5;
+  background:linear-gradient(120deg,#3763a2,#3c83e9);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.pPrice small{display:block;font-weight:700;font-size:10.5px;color:var(--ink-soft);-webkit-text-fill-color:var(--ink-soft)}
+.pBtn{flex:0 0 auto;min-height:40px}
 
 .pCard.isList{flex-direction:row;align-items:stretch}
-.pCard.isList .pMedia{width:38%;flex:0 0 38%;aspect-ratio:auto;min-height:190px}
-.pCard.isList .pBody{justify-content:center}
+.pCard.isList .pMedia{width:38%;flex:0 0 38%;aspect-ratio:auto;min-height:210px}
+.pCard.isList .pBody{justify-content:center;padding:20px 22px}
+.pCard.isList .pTitle{font-size:18px}
 @media(max-width:559px){
   .pCard.isList{flex-direction:column}
   .pCard.isList .pMedia{width:100%;flex:none;aspect-ratio:4/3;min-height:0}
+  .pCard.isList .pBody{padding:16px 16px 17px}
+  .pCard.isList .pTitle{font-size:16px}
 }

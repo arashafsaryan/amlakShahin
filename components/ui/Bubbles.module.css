@@ -1,0 +1,35 @@
+.field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bubble{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.3) 38%,rgba(60,131,233,.22) 68%,rgba(60,131,233,0) 76%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 18px 40px -24px rgba(55,99,162,.5);
+  animation:bubbleFloat 13s ease-in-out infinite;
+}
+.bubble:nth-child(1){width:120px;height:120px;top:8%;inset-inline-start:6%;animation-duration:14s}
+.bubble:nth-child(2){width:64px;height:64px;top:22%;inset-inline-end:12%;animation-duration:11s;animation-delay:-3s}
+.bubble:nth-child(3){width:190px;height:190px;bottom:-52px;inset-inline-end:4%;animation-duration:17s;animation-delay:-6s}
+.bubble:nth-child(4){width:42px;height:42px;bottom:16%;inset-inline-start:18%;animation-duration:10s;animation-delay:-2s}
+.bubble:nth-child(5){width:84px;height:84px;top:46%;inset-inline-start:46%;animation-duration:15s;animation-delay:-7s;opacity:.75}
+.bubble:nth-child(6){width:28px;height:28px;top:12%;inset-inline-start:34%;animation-duration:9s;animation-delay:-4s}
+
+.dark .bubble{
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),rgba(122,175,255,.22) 40%,rgba(60,131,233,.14) 70%,rgba(60,131,233,0) 78%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 24px 60px -28px rgba(90,160,255,.55);
+}
+
+.warm .bubble{
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,233,203,.4) 40%,rgba(243,141,15,.2) 70%,rgba(243,141,15,0) 78%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 18px 40px -24px rgba(243,141,15,.45);
+}
+
+@keyframes bubbleFloat{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  33%{transform:translate3d(10px,-16px,0) scale(1.04)}
+  66%{transform:translate3d(-8px,10px,0) scale(.97)}
+}
+
+@media(max-width:640px){
+  .bubble:nth-child(3){width:130px;height:130px;bottom:-40px}
+  .bubble:nth-child(4),.bubble:nth-child(6){display:none}
+  .bubble:nth-child(1){width:86px;height:86px}
+}

@@ -25,6 +25,7 @@ export default function PropertyCard({ property, view = 'grid' }) {
           sizes={isList ? '(max-width: 559px) 100vw, 38vw' : '(max-width: 620px) 100vw, (max-width: 1024px) 50vw, 33vw'}
           className={styles.pImg}
         />
+        <span className={styles.pShade} aria-hidden="true" />
         <span className={styles.pBadges}>
           {badges.map((badge) => (
             <span key={badge.label} className={badgeClass(badge.tone)}>
@@ -78,7 +79,7 @@ export default function PropertyCard({ property, view = 'grid' }) {
             {formatPrice(property.price)}
             <small>{priceCaption(property.tx)}</small>
           </div>
-          <Link href={href} className={`btn btn-ghost btn-sm ${styles.pBtn}`}>
+          <Link href={href} className={`btn btn-primary btn-sm ${styles.pBtn}`}>
             جزئیات
             <ArrowLeft size={15} aria-hidden="true" />
           </Link>

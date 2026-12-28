@@ -35,7 +35,7 @@ export default function ContactInfo() {
               </a>
             </p>
             <p>
-              <a href={telLink(CONTACT.mobile)}>تماس مستقیم با مشاور</a>
+              <a href={telLink(CONTACT.mobile)}>تماس مستقیم با شاهین</a>
             </p>
           </div>
         </article>
@@ -57,7 +57,7 @@ export default function ContactInfo() {
             <MapPin size={20} aria-hidden="true" />
           </span>
           <div>
-            <h3>نشانی دفتر مرکزی</h3>
+            <h3>نشانی دفتر</h3>
             <p>{CONTACT.address}</p>
           </div>
         </article>

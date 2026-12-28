@@ -56,7 +56,7 @@ export default function Gallery({ images, title }) {
         )}
 
         <span className={styles.gCounter} aria-live="polite">
-          {toFa(index + 1)} / {toFa(count)}
+          تصویر {toFa(index + 1)} از {toFa(count)}
         </span>
       </div>
 

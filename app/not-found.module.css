@@ -1,1 +1,13 @@
-.wrap{padding-top:clamp(40px,7vw,90px);padding-bottom:clamp(40px,7vw,90px)}
+.wrap{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;
+  padding-block:clamp(24px,4vw,46px) clamp(52px,8vw,92px);
+}
+.ghost{
+  position:relative;z-index:0;display:block;text-align:center;
+  font-size:clamp(88px,15vw,180px);font-weight:900;line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(160deg,rgba(60,131,233,.4),rgba(243,141,15,.32));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:-6px;pointer-events:none;white-space:nowrap;
+}
+.inner{position:relative;z-index:1;width:100%;max-width:620px}

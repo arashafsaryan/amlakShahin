@@ -1,13 +1,16 @@
 import Reveal from '@/components/ui/Reveal';
+import Bubbles from '@/components/ui/Bubbles';
 import { HOME_STATS } from '@/lib/data';
 import styles from './StatsBand.module.css';
 
 export default function StatsBand() {
   return (
-    <section className="section" aria-label="آمار املاک شاهین">
+    <section className={styles.stats} aria-label="آمار املاک شاهین">
       <div className="container">
         <Reveal>
-          <div className={styles.statsBand}>
+          <div className={styles.band}>
+            <Bubbles tone="dark" count={4} className={styles.bubbles} />
+            <span className={styles.kicker}>اعتماد شما، سرمایه‌ی من</span>
             <div className={styles.statsGrid}>
               {HOME_STATS.map((stat) => (
                 <div key={stat.label} className={styles.stat}>

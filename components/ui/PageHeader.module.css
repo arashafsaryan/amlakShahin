@@ -1,5 +1,0 @@
-.wrap{padding-top:clamp(18px,3vw,30px);padding-bottom:4px}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.eyebrow{margin-bottom:8px}
-.title{font-size:clamp(22px,3.4vw,34px);font-weight:900;letter-spacing:-.01em;line-height:1.45}
-.sub{font-size:13.5px;color:var(--ink-soft);max-width:60ch;margin-top:6px}
